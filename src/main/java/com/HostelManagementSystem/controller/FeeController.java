@@ -10,7 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/fees")
+@RequestMapping({"/api/fees", "/api/admin/fees"})
 public class FeeController {
     private final FeeService service;
     public FeeController(FeeService service) { this.service = service; }

@@ -18,4 +18,6 @@ public interface FeeRepository extends JpaRepository<Fee, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select f from Fee f where f.id = :id")
     Optional<Fee> findForUpdate(@Param("id") long id);
+    @Query("select count(f) from Fee f where f.paidAmount < f.amount")
+    long countOutstanding();
 }

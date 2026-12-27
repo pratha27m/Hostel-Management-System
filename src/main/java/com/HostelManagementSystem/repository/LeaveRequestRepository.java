@@ -15,4 +15,5 @@ public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, Long
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select l from LeaveRequest l where l.id = :id")
     Optional<LeaveRequest> findForUpdate(@Param("id") long id);
+    long countByStatus(com.HostelManagementSystem.entity.LeaveStatus status);
 }

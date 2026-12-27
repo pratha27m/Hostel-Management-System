@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/maintenance")
+@RequestMapping({"/api/maintenance", "/api/admin/maintenance"})
 public class MaintenanceController {
     private final MaintenanceService service;
     public MaintenanceController(MaintenanceService service) { this.service = service; }

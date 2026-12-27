@@ -103,3 +103,32 @@ Decisions can be APPROVED or REJECTED. GET /api/leaves supports studentId, page 
 GET /api/allocations/history/student/{studentId} returns assignment, transfer and vacancy events with timestamps. Use page and size for pagination. History is recorded for changes made after this module is installed.
 
 New tables are created by the existing Hibernate update setting. Existing records are not automatically backfilled into allocation history. Financial and history records retain student IDs after student deletion.
+
+## Admin and student API views
+
+Admin routes reuse the existing hostel services.
+
+- GET /api/admin/dashboard
+- /api/admin/students and /api/admin/rooms
+- /api/admin/fees, /api/admin/maintenance and /api/admin/leaves
+- GET /api/admin/allocations/history/student/{studentId}
+
+Student routes use a student ID in the URL.
+
+- GET /api/student/{studentId}/profile
+- GET /api/student/{studentId}/room
+- GET /api/student/{studentId}/fees
+- GET /api/student/{studentId}/payments
+- GET or POST /api/student/{studentId}/maintenance
+- GET or POST /api/student/{studentId}/leaves
+- GET /api/student/{studentId}/room-history
+
+Student maintenance submission takes a description. Leave submission takes startDate, endDate and reason. List routes accept page and size.
+
+These are backend API views. The student ID is supplied by the caller, and the route prefixes alone do not establish a signed-in identity or enforce portal access. No frontend screens are included.
+
+## Admin profiles
+
+POST /api/admin/profiles creates a profile with fullName, email and department.
+GET /api/admin/profiles/{id} retrieves it. PUT /api/admin/profiles/{id} updates the same fields.
+Profiles store business details only and do not create login accounts.

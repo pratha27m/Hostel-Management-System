@@ -12,4 +12,5 @@ import org.springframework.data.domain.Pageable;
 
 public interface MaintenanceRequestRepository extends JpaRepository<MaintenanceRequest, Long> {
     Page<MaintenanceRequest> findByStudentId(int studentId, Pageable pageable);
+    long countByStatus(com.HostelManagementSystem.entity.MaintenanceStatus status);
 }

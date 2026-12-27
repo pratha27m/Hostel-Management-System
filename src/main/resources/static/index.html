@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b36">
+  <title>Hostel Hub · Management workspace</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">H</span><span>Hostel Hub<small>MANAGEMENT WORKSPACE</small></span></div>
+      <div class="portal-label">WORKSPACE</div>
+      <div class="portal-switch" id="portal-switch">
+        <button data-portal="admin" class="selected">Admin</button>
+        <button data-portal="student">Student</button>
+      </div>
+      <div id="student-picker" class="student-picker" hidden>
+        <label for="student-id">Student ID</label>
+        <form id="student-form"><input id="student-id" type="number" min="1" required placeholder="Enter ID"><button type="submit">Open</button></form>
+      </div>
+      <div class="portal-label nav-label">NAVIGATION</div>
+      <nav id="navigation" aria-label="Workspace navigation"></nav>
+      <div class="side-footer"><span class="footer-dot"></span><span>Hostel management<small>Spring Boot workspace</small></span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb"><span id="crumb-portal">Admin</span><span class="slash">/</span><strong id="crumb-page">Overview</strong></div>
+        <div class="top-right"><span class="live-dot"></span><span>Hostel workspace</span></div>
+      </header>
+      <div class="content" id="content" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" class="icon-button" aria-label="Close">×</button></div><form id="modal-form"></form></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

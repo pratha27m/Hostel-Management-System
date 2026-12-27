@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/leaves")
+@RequestMapping({"/api/leaves", "/api/admin/leaves"})
 public class LeaveController {
     private final LeaveService service;
     public LeaveController(LeaveService service) { this.service = service; }

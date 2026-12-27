@@ -11,6 +11,6 @@ public class DashboardController {
 
     public DashboardController(RoomService rooms) { this.rooms = rooms; }
 
-    @GetMapping("/api/dashboard/occupancy")
+    @GetMapping({"/api/dashboard/occupancy", "/api/admin/dashboard/occupancy"})
     public OccupancySummary occupancy() { return rooms.getOccupancySummary(); }
 }

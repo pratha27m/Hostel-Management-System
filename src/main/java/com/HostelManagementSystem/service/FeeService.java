@@ -68,6 +68,12 @@ public class FeeService {
     public Page<Fee> forStudent(int id, Pageable pageable) { return fees.findByStudentId(id, pageable); }
 
     @Transactional(readOnly = true)
+    public Page<FeePayment> paymentsForStudent(int studentId, Pageable pageable) {
+        if (!students.existsById(studentId)) throw new StudentNotFoundException("Student not found");
+        return payments.findForStudent(studentId, pageable);
+    }
+
+    @Transactional(readOnly = true)
     public Page<FeePayment> payments(long id, Pageable pageable) {
         if (!fees.existsById(id)) throw new ResourceNotFoundException("Fee not found");
         return payments.findByFeeIdOrderByIdDesc(id, pageable);

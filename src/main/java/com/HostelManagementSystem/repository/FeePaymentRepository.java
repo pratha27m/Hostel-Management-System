@@ -12,4 +12,6 @@ import org.springframework.data.domain.Pageable;
 
 public interface FeePaymentRepository extends JpaRepository<FeePayment, Long> {
     Page<FeePayment> findByFeeIdOrderByIdDesc(long feeId, Pageable pageable);
+    @Query("select p from FeePayment p where p.feeId in (select f.id from Fee f where f.studentId = :studentId)")
+    Page<FeePayment> findForStudent(@Param("studentId") int studentId, Pageable pageable);
 }

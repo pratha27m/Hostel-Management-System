@@ -6,7 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/allocations/history")
+@RequestMapping({"/api/allocations/history", "/api/admin/allocations/history"})
 public class AllocationHistoryController {
     private final AllocationHistoryService service;
     public AllocationHistoryController(AllocationHistoryService service) { this.service = service; }
