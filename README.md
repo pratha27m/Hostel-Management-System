@@ -132,3 +132,10 @@ These are backend API views. The student ID is supplied by the caller, and the r
 POST /api/admin/profiles creates a profile with fullName, email and department.
 GET /api/admin/profiles/{id} retrieves it. PUT /api/admin/profiles/{id} updates the same fields.
 Profiles store business details only and do not create login accounts.
+## Web interface
+
+Start the Spring Boot application and open [Hostel Hub](http://localhost:8081/). Use the port configured in your external application.properties if it differs.
+
+The Admin workspace includes the dashboard, students, rooms, fees, maintenance, leaves, allocation history and admin profiles. The Student workspace lets you select a student ID to view their records and submit maintenance or leave requests.
+
+The interface is served from `src/main/resources/static` and calls the existing REST APIs on the same origin. No separate frontend installation is required. The student selector is a demo record selector and does not establish a signed-in identity.

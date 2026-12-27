@@ -26,6 +26,14 @@ class PortalTest {
     @Autowired FeeService fees;
 
     @Test
+    void frontendAssetsAreServed() throws Exception {
+        var mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        for (String path : new String[]{"/index.html", "/app.css", "/app.js"}) {
+            mvc.perform(get(path)).andExpect(status().isOk());
+        }
+    }
+
+    @Test
     void portalViewsRespond() throws Exception {
         int id = students.addStudent(new StudentRequest("Portal Student", "portal@example.com")).getId();
         fees.create(new CreateFee(id, LocalDate.of(2026, 1, 1), new BigDecimal("500.00")));
