@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 
 @Entity
+@Table(indexes = @Index(name = "idx_student_room_id", columnList = "room_id"))
 public class Student {
     @Id
     @GeneratedValue(strategy =GenerationType.IDENTITY)
